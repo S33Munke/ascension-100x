@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ASCENSION">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ASCENSION 100X</title>
+<style>
+:root{--bg:#090a11;--panel:#121421;--panel2:#19182a;--line:#2b2b40;--text:#f5f3ff;--muted:#a5a3b8;--purple:#b99aff;--pink:#f0a8dc;--cyan:#83d8ed;--green:#91e5b4;--red:#ff9baf;--gold:#f5d18b;--radius:20px}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#28203e 0,transparent 45%),radial-gradient(ellipse at 100% 20%,#142331 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:880px;margin:auto;padding:env(safe-area-inset-top) 16px 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 14px;gap:10px}.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#604b88,#202e48);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 28px #8c65b633}.brand h1{font-size:18px;letter-spacing:1.6px;margin:0}.brand small{display:block;color:var(--purple);font-size:9px;font-weight:800;letter-spacing:2px}.header-actions{display:flex;gap:8px}.iconbtn{border:1px solid var(--line);background:#151523;border-radius:13px;padding:10px 12px}
+.hero{border:1px solid #55436e;background:linear-gradient(130deg,#251d36ee,#151b2bee 70%);border-radius:25px;padding:19px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #c4a3ff33;border-radius:50%;right:-70px;top:-80px;box-shadow:0 0 0 22px #c4a3ff0a,0 0 0 46px #c4a3ff08}.eyebrow{color:var(--purple);font-size:10px;font-weight:900;letter-spacing:1.8px}.rankrow{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}.rank{font-size:26px;font-weight:850;letter-spacing:.7px;margin:5px 0 0}.levelring{width:70px;height:70px;border-radius:50%;border:2px solid #b99aff;display:grid;place-content:center;text-align:center;flex-shrink:0}.levelring b{font-size:21px}.levelring span{font-size:8px;color:var(--muted);letter-spacing:1px}.bar{height:8px;border-radius:99px;background:#39324a;overflow:hidden;margin-top:15px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink),var(--cyan));border-radius:99px;transition:width .25s}.subrow{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:7px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat{background:#121421dd;border:1px solid var(--line);border-radius:16px;padding:12px}.stat strong{display:block;font-size:22px}.stat span{color:var(--muted);font-size:9px;letter-spacing:1px;font-weight:800}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:21px 2px 10px}.sectionhead h2{font-size:17px;margin:0;letter-spacing:.3px}.muted{color:var(--muted)}.tiny{font-size:11px}.card{background:linear-gradient(145deg,#151725,#11131e);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin:10px 0}.card.soft{background:linear-gradient(145deg,#201a30,#151b28);border-color:#423452}.card h3{font-size:14px;margin:0 0 10px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{display:inline-flex;align-items:center;border:1px solid #5d4a78;color:#d9c8ff;background:#332644;border-radius:99px;padding:4px 9px;font-size:9px;font-weight:800;letter-spacing:.8px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #27283a}.task:last-child{border:0}.task input{appearance:none;width:21px;height:21px;border:1.5px solid #6f6485;border-radius:7px;background:#0e1019;flex-shrink:0}.task input:checked{background:linear-gradient(135deg,#ad8cf1,#e4a8dd);border-color:transparent}.task input:checked:after{content:"✓";display:block;color:#171322;text-align:center;font-weight:900;line-height:19px}.task label{flex:1;font-size:13px}.xp{font-size:10px;color:var(--purple);white-space:nowrap}
+.btn{border:0;border-radius:13px;padding:11px 14px;background:linear-gradient(110deg,#9c7bd4,#c18ac7);color:#17111f;font-weight:800;font-size:12px}.btn.secondary{background:#252438;border:1px solid #45415b;color:#e6ddfa}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}.btn.danger{background:#40212d;color:#ffc2d0;border:1px solid #754052}.btn.full{width:100%}
+.field{width:100%;background:#0d1019;border:1px solid #36364c;border-radius:12px;padding:11px 12px;color:var(--text);outline:none;margin:5px 0}.field:focus{border-color:var(--purple)}textarea.field{min-height:82px;resize:vertical}.fieldlabel{display:block;font-size:11px;color:var(--muted);margin:10px 0 3px;font-weight:700}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#0d0e17f2;backdrop-filter:blur(18px);border-top:1px solid #29283b;padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}.navinner{width:min(880px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nav button{background:transparent;border:0;color:#88869c;padding:7px 2px;border-radius:12px;font-size:9px;font-weight:700}.nav button .ico{display:block;font-size:18px;margin-bottom:3px}.nav button.active{background:#2b2340;color:#e0cbff}
+.page{display:none}.page.active{display:block}.timeline{display:grid;grid-template-columns:65px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #28283a}.timeline time{font-size:11px;color:var(--purple);font-weight:800}.timeline b{font-size:13px}.timeline p{margin:2px 0 0;color:var(--muted);font-size:11px}
+.chiprow{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#11131d;border-radius:99px;padding:8px 11px;color:var(--muted);font-size:11px}.chip.active{border-color:#9d80d0;background:#302541;color:#eadcff}
+.lesson{border:1px solid var(--line);border-radius:15px;background:#141623;margin:8px 0;overflow:hidden}.lesson summary{padding:13px;cursor:pointer;font-weight:750;font-size:13px;list-style:none}.lesson summary::-webkit-details-marker{display:none}.lesson summary:after{content:"＋";float:right;color:var(--purple)}.lesson[open] summary:after{content:"−"}.lesson p{padding:0 13px 13px;margin:0;color:#c3c0d2;font-size:12px}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:12px}.notice{font-size:11px;color:#c8c1d7;background:#211d2d;border:1px solid #423750;border-radius:13px;padding:12px}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:#eee5ff;color:#1b1525;padding:10px 15px;border-radius:99px;font-size:12px;font-weight:800;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+footer{color:#77758a;font-size:9px;text-align:center;margin:25px 0 8px;letter-spacing:.4px}
+@media(min-width:650px){.nav{top:94px;bottom:auto;left:auto;right:max(calc((100vw - 880px)/2 + 16px),16px);width:auto;background:transparent;border:0;padding:0}.navinner{display:flex;width:auto}.nav button{padding:8px 10px}.app{padding-top:12px}.hero{padding:24px}.rank{font-size:31px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">✦</div><div><h1>ASCENSION <span style="color:#c6a8ff">100X</span></h1><small>PERSONAL EVOLUTION SYSTEM</small></div></div>
+ <div class="header-actions"><button class="iconbtn" id="installBtn" hidden aria-label="Install app">＋</button><button class="iconbtn" id="backupBtn" title="Export backup">↗</button></div>
+</header>
+
+<section class="hero">
+ <div class="rankrow"><div><div class="eyebrow">CURRENT EVOLUTION RANK</div><div class="rank" id="rank">INITIATE</div><div class="muted tiny" id="levelLine">LEVEL 1 · 0 XP</div></div><div class="levelring"><b id="level">1</b><span>LEVEL</span></div></div>
+ <div class="bar"><i id="xpBar" style="width:0%"></i></div><div class="subrow"><span id="xpNext">100 XP to next level</span><span id="xpTotal">0 TOTAL XP</span></div>
+</section>
+<div class="stats">
+ <div class="stat"><strong id="taskStat">0/10</strong><span>DAILY QUESTS</span></div>
+ <div class="stat"><strong id="waterStat">0</strong><span>WATER GLASSES</span></div>
+ <div class="stat"><strong id="budgetStat">$25</strong><span>BUDGET LEFT</span></div>
+</div>
+
+<main>
+<section class="page active" id="page-home">
+ <div class="sectionhead"><h2>Command center</h2><span class="pill" id="dateLabel">TODAY</span></div>
+ <div class="card soft"><div class="eyebrow">PRIMARY DEVELOPMENT TARGET</div><h2 id="focusTitle" style="font-size:20px;margin:5px 0 10px">Clearer skin</h2><div class="chiprow" id="focusChoices"><button class="chip active" data-focus="Clearer skin">Skin</button><button class="chip" data-focus="Build strength">Strength</button><button class="chip" data-focus="Healthier hair">Hair</button><button class="chip" data-focus="Better daily habits">Habits</button></div></div>
+ <div class="sectionhead"><h2>Daily quest board</h2><span class="muted tiny" id="completion">0% complete</span></div><div class="bar"><i id="dailyBar" style="width:0%"></i></div>
+ <div class="card" id="dailyTasks"></div>
+ <div class="row"><button class="btn secondary" id="resetDay">Reset today's checklist</button><button class="btn ghost" id="newDay">Start fresh day</button></div>
+ <div class="sectionhead"><h2>Daily timeline</h2><span class="muted tiny">SCHOOL DAY</span></div>
+ <div class="card">
+  <div class="timeline"><time>6:30 AM</time><div><b>Morning protocol</b><p>Brush, cleanse, moisturize, SPF and breakfast.</p></div></div>
+  <div class="timeline"><time>7:25 AM</time><div><b>School begins</b><p>Hydrate, focus, and avoid picking at skin.</p></div></div>
+  <div class="timeline"><time>3:00 PM</time><div><b>Home reset</b><p>Snack, homework, and downtime.</p></div></div>
+  <div class="timeline"><time>4:00 PM</time><div><b>Training or recovery</b><p>Tuesday and Friday gym sessions; easy movement on other days.</p></div></div>
+  <div class="timeline"><time>8:30 PM</time><div><b>Night protocol</b><p>Shower, skincare, floss, brush, prepare for tomorrow.</p></div></div>
+  <div class="timeline"><time>10:00 PM</time><div><b>Sleep target</b><p>Aim for 8–10 hours each night.</p></div></div>
+ </div>
+ <div class="sectionhead"><h2>Hydration tracker</h2><span class="muted tiny">LOG AS YOU GO</span></div>
+ <div class="card row"><div><div class="eyebrow">GLASSES LOGGED</div><strong style="font-size:26px" id="waterCount">0</strong><div class="muted tiny">Drink to thirst; no need to force a target.</div></div><div><button class="btn secondary" id="waterMinus">−</button> <button class="btn" id="waterPlus">＋ Add</button></div></div>
+</section>
+
+<section class="page" id="page-quests">
+ <div class="sectionhead"><h2>Mission control</h2><span class="pill">WEEKLY</span></div>
+ <div class="card"><h3>Weekly challenges</h3><div id="weeklyTasks"></div><div class="muted tiny" id="weeklyCount"></div></div>
+ <div class="card"><h3>Custom objectives</h3><input class="field" id="goalInput" placeholder="Add a goal (e.g. organize my room)"><button class="btn full" id="addGoal">＋ Add objective</button><div id="goalList"></div></div>
+ <div class="notice">XP is earned only by completing tracked tasks or challenges. Adding a goal never awards XP by itself.</div>
+</section>
+
+<section class="page" id="page-skin">
+ <div class="sectionhead"><h2>Dermatology lab</h2><span class="pill">PRIORITY 01</span></div>
+ <div class="card"><h3>Morning protocol</h3><div id="skinAM"></div></div>
+ <div class="card"><h3>Night protocol</h3><div id="skinPM"></div></div>
+ <div class="card"><h3>Skin check-in</h3><label class="fieldlabel">What are you noticing?</label><select class="field" id="acneType"><option>Mixed</option><option>Blackheads / whiteheads</option><option>Red pimples</option><option>Deep painful bumps</option><option>Mostly clear</option></select><label class="fieldlabel">Skin comfort / irritation (1–10)</label><input class="field" type="range" id="skinComfort" min="1" max="10"><div class="row muted tiny"><span>Very irritated</span><b id="comfortVal">5 / 10</b><span>Comfortable</span></div><label class="fieldlabel">Notes</label><textarea class="field" id="skinNotes" placeholder="Breakouts, dryness, irritation, changes..."></textarea><button class="btn full" id="saveSkin">Save skin check-in</button></div>
+ <div class="notice">Keep it simple: gentle cleanser, non-comedogenic moisturizer, and broad-spectrum SPF 30+. Introduce only one acne active at a time. Persistent acne, painful bumps, or scarring deserve a healthcare professional's assessment. Identify your exact cleanser before adding actives.</div>
+</section>
+
+<section class="page" id="page-body">
+ <div class="sectionhead"><h2>Physique development</h2><span class="pill">BEGINNER PLAN</span></div>
+ <div class="chiprow" style="margin:10px 0"><button class="chip active" data-workout="A">TUESDAY · A</button><button class="chip" data-workout="B">FRIDAY · B</button></div>
+ <div class="card"><h3 id="workoutTitle">Full body A</h3><div id="workoutList"></div></div>
+ <div class="card"><h3>Workout logger</h3><label class="fieldlabel">Exercise</label><select class="field" id="exercise"><option>Dumbbell bench press</option><option>Lat pulldown</option><option>Shoulder press</option><option>Lateral raise</option><option>Cable row</option><option>Goblet squat</option><option>Leg press</option><option>Biceps curls</option><option>Plank</option><option>Dead bugs</option></select><div class="grid2"><div><label class="fieldlabel">Weight (optional)</label><input class="field" id="weight" placeholder="e.g. 20 lb"></div><div><label class="fieldlabel">Sets × reps</label><input class="field" id="reps" placeholder="e.g. 2 × 10"></div></div><button class="btn full" id="saveWorkout">Save workout record</button></div>
+ <div class="card"><h3>Recent records</h3><div id="workoutHistory" class="muted tiny">No records yet.</div></div>
+ <div class="notice">Use manageable weights, learn technique, warm up, and progress gradually. Ask a qualified trainer for help. Avoid max lifts and never train through pain.</div>
+</section>
+
+<section class="page" id="page-groom">
+ <div class="sectionhead"><h2>Grooming studio</h2><span class="pill">DAILY CARE</span></div>
+ <div class="card"><h3>Hair health protocol</h3><div id="hairTasks"></div></div>
+ <div class="card"><h3>Dental protocol</h3><div id="dentalTasks"></div></div>
+ <div class="card soft"><h3>Facial aesthetics · reality check</h3><p class="muted tiny">Comfortable relaxed jaw and tongue posture are fine. Forced mewing has no reliable proof of reshaping facial bones. Massage may temporarily reduce puffiness, not sculpt bones. Jaw trainers can cause jaw-joint and dental problems. Never hit or smash your face; it can cause permanent injury.</p></div>
+ <div class="card"><h3>Style profile</h3><p class="muted tiny">Casual / streetwear. Focus on clean fits, coordinated colors, maintained shoes, and a haircut that works with your natural hair.</p></div>
+</section>
+
+<section class="page" id="page-academy">
+ <div class="sectionhead"><h2>Ascension academy</h2><span class="pill">LEARN</span></div>
+ <div id="lessons"></div>
+</section>
+
+<section class="page" id="page-inventory">
+ <div class="sectionhead"><h2>Product inventory</h2><span class="pill">BUDGET $25 / MO</span></div>
+ <div class="card"><h3>What you currently own</h3><div id="inventoryList"></div><label class="fieldlabel">Add an item</label><div class="row"><input class="field" id="inventoryInput" placeholder="Product name"><button class="btn" id="addInventory">Add</button></div></div>
+ <div class="card"><h3>Monthly budget manager</h3><label class="fieldlabel">Amount spent this month ($)</label><input class="field" id="spent" type="number" min="0" step=".01" placeholder="0.00"><div class="row"><span class="muted tiny">Remaining</span><strong id="remaining" style="font-size:25px;color:var(--green)">$25.00</strong></div><div class="muted tiny">Your monthly limit is $25. Avoid buying products you don't need.</div></div>
+</section>
+
+<section class="page" id="page-more">
+ <div class="sectionhead"><h2>More modules</h2><span class="pill">ASCENSION SUITE</span></div>
+ <div class="grid2">
+  <button class="card" data-open-page="groom" style="text-align:left"><div style="font-size:22px">✦</div><h3>Grooming studio</h3><div class="muted tiny">Hair, dental care, facial aesthetics</div></button>
+  <button class="card" data-open-page="academy" style="text-align:left"><div style="font-size:22px">⌘</div><h3>Academy</h3><div class="muted tiny">Evidence-based looksmaxxing lessons</div></button>
+  <button class="card" data-open-page="inventory" style="text-align:left"><div style="font-size:22px">▣</div><h3>Inventory & budget</h3><div class="muted tiny">Products you own and monthly spending</div></button>
+  <button class="card" data-open-page="analytics" style="text-align:left"><div style="font-size:22px">⌁</div><h3>Analytics & settings</h3><div class="muted tiny">Sleep, reflection, progress and backup</div></button>
+ </div>
+ <div class="notice">Your progress is saved locally in this browser on this iPhone. Export a backup regularly.</div>
+</section>
+
+<section class="page" id="page-analytics">
+ <div class="sectionhead"><h2>Performance analytics</h2><span class="pill">YOUR DATA</span></div>
+ <div class="grid2"><div class="stat"><strong id="analyticsXP">0</strong><span>TOTAL XP</span></div><div class="stat"><strong id="analyticsLogs">0</strong><span>WORKOUT RECORDS</span></div><div class="stat"><strong id="analyticsDays">0</strong><span>ACTIVE DAYS</span></div><div class="stat"><strong id="analyticsChallenges">0/5</strong><span>WEEKLY CHALLENGES</span></div></div>
+ <div class="card"><h3>Sleep check-in</h3><select class="field" id="sleep"><option>Under 6 hours</option><option>6–7 hours</option><option>7–8 hours</option><option selected>8–10 hours</option><option>Over 10 hours</option></select><p class="muted tiny">Teenagers generally need 8–10 hours of sleep.</p></div>
+ <div class="card"><h3>Daily reflection</h3><textarea class="field" id="reflection" placeholder="What went well? What would you improve tomorrow?"></textarea><button class="btn full" id="saveReflection">Save reflection</button></div>
+ <div class="card"><h3>Progress history</h3><div id="historyList" class="muted tiny">Your completed days will appear here.</div></div>
+ <button class="btn secondary full" id="exportBtn">Export my progress backup</button>
+ <button class="btn danger full" style="margin-top:9px" id="clearBtn">Delete all app data</button>
+</section>
+</main>
+<footer>ASCENSION 100X · BUILT FOR CONSISTENCY, NOT PERFECTION<br>YOUR DATA STAYS IN THIS BROWSER ON THIS DEVICE</footer>
+</div>
+
+<nav class="nav"><div class="navinner">
+ <button class="active" data-page="home"><span class="ico">⌂</span>HOME</button>
+ <button data-page="quests"><span class="ico">◎</span>MISSIONS</button>
+ <button data-page="skin"><span class="ico">◈</span>SKIN</button>
+ <button data-page="body"><span class="ico">✧</span>PHYSIQUE</button>
+ <button data-page="more"><span class="ico">•••</span>MORE</button>
+</div></nav>
+<div class="toast" id="toast">Saved</div>
+<script>
+const KEY="ascension100x_v1";
+const defaultState={
+ focus:"Clearer skin",water:0,spent:0,skin:{acne:"Mixed",comfort:5,notes:""},sleep:"8–10 hours",reflection:"",
+ inventory:["Face wash","Shampoo","Conditioner","Toothbrush","Floss"],
+ customGoals:[],goalChecks:{},workoutLogs:[],history:[],weekChecks:[],
+ checks:{},checkDate:new Date().toLocaleDateString("en-CA"),workout:"A"
+};
+let state=load();
+function load(){try{const raw=localStorage.getItem(KEY);return raw?{...structuredClone(defaultState),...JSON.parse(raw)}:structuredClone(defaultState)}catch(e){return structuredClone(defaultState)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderStats()}
+function toast(msg="Progress saved"){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1500)}
+const daily=[["wake","Wake up and prepare","Lifestyle",10],["brush","Brush teeth for 2 minutes","Dental",10],["cleanse","Cleanse face gently","Skincare",10],["spf","Moisturizer + SPF 30+","Skincare",15],["school","School and responsibilities","Lifestyle",10],["hydrate","Hydrate throughout the day","Health",10],["move","Workout or recovery","Fitness",20],["floss","Floss before bed","Dental",15],["night","Night skincare","Skincare",15],["rest","Prioritize 8–10 hours sleep","Recovery",20]];
+const weekly=["Complete Tuesday workout","Complete Friday workout","Floss consistently","Work toward 8–10 hours of sleep","Keep skincare consistent"];
+const am=["CeraVe face wash","Lightweight moisturizer","Broad-spectrum SPF 30+"],pm=["CeraVe face wash","Nighttime moisturizer","Floss and brush"];
+const workouts={A:[["Goblet squat","2 × 10"],["Dumbbell bench press","2 × 10"],["Lat pulldown","2 × 10"],["Shoulder press","2 × 10"],["Plank","2 sets"]],B:[["Leg press","2 × 10"],["Seated cable row","2 × 10"],["Incline dumbbell press","2 × 10"],["Lateral raises","2 × 12"],["Biceps curls","2 × 10"],["Dead bugs","2 sets"]]};
+const groomingHair=["Wash scalp gently when needed","Condition lengths and ends","Detangle carefully","Limit excessive heat","Avoid tight hairstyles"];
+const dental=["Brush twice daily for two minutes","Floss once daily","Use gentle pressure","Avoid abrasive whitening hacks"];
+const lessons=[
+["Mewing","LIMITED EVIDENCE","Comfortable tongue posture is fine, but there is no reliable evidence that forced mewing reshapes facial bones. Don't clench or strain."],
+["Facial massage","TEMPORARY EFFECT","Gentle massage may temporarily reduce puffiness. It cannot permanently sculpt facial bones or remove facial fat. Avoid inflamed acne."],
+["Skincare actives","EVIDENCE-BASED OPTIONS","Benzoyl peroxide and salicylic acid can help acne. Introduce one active at a time. Persistent acne, painful bumps, or scarring deserve a clinician's assessment."],
+["Jaw exercises","USE CAUTION","Jaw trainers and excessive hard chewing can aggravate the jaw joint, cause headaches, clicking, pain, and dental problems."],
+["Bone smashing","DANGEROUS","Never hit your face. It can cause fractures, nerve damage, eye injuries, dental damage, scarring, and permanent deformity."],
+["Gymmaxxing","EVIDENCE-BASED","Progressive resistance training builds strength and muscle. Two consistent full-body sessions weekly are a good beginner foundation."],
+["Hairmaxxing","PRACTICAL BASICS","Gentle washing, conditioner, careful detangling, and reducing excessive heat are useful foundations for healthier hair."],
+["Posture training","USEFUL HABIT","Upper-back and core strength, movement breaks, and comfortable alignment support posture. Don't force your neck into a rigid position."]
+];
+function xp(){let n=0;daily.forEach(t=>{if(state.checks[t[0]])n+=t[3]});state.weekChecks.forEach(v=>{if(v)n+=25});n+=state.workoutLogs.length*10;return n}
+function rank(x){return x>=1000?"ASCENDED":x>=600?"ELITE":x>=300?"ADVANCED":x>=100?"RISING":"INITIATE"}
+function renderStats(){const x=xp(),level=Math.floor(x/100)+1,p=x%100;document.getElementById("rank").textContent=rank(x);document.getElementById("level").textContent=level;document.getElementById("levelLine").textContent=`LEVEL ${level} · ${x} XP`;document.getElementById("xpBar").style.width=p+"%";document.getElementById("xpNext").textContent=(100-p)+" XP to next level";document.getElementById("xpTotal").textContent=x+" TOTAL XP";let count=daily.filter(t=>state.checks[t[0]]).length;document.getElementById("taskStat").textContent=count+"/10";document.getElementById("waterStat").textContent=state.water;document.getElementById("budgetStat").textContent="$"+Math.max(0,25-Number(state.spent||0)).toFixed(0);document.getElementById("completion").textContent=Math.round(count/10*100)+"% complete";document.getElementById("dailyBar").style.width=count*10+"%";document.getElementById("analyticsXP").textContent=x;document.getElementById("analyticsLogs").textContent=state.workoutLogs.length;document.getElementById("analyticsChallenges").textContent=state.weekChecks.filter(Boolean).length+"/5";document.getElementById("analyticsDays").textContent=state.history.length+(count>0?1:0)}
+function checkRow(id,label,extra=""){return `<div class="task"><input type="checkbox" id="${id}" ${state.checks[id]?"checked":""}><label for="${id}">${label}</label>${extra?`<span class="xp">${extra}</span>`:""}</div>`}
+function render(){document.getElementById("dateLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}).toUpperCase();document.getElementById("dailyTasks").innerHTML=daily.map(t=>checkRow(t[0],`${t[1]} <span class="muted tiny">· ${t[2]}</span>`,`+${t[3]} XP`)).join("");daily.forEach(t=>document.getElementById(t[0]).onchange=e=>{state.checks[t[0]]=e.target.checked;save();renderStats()});
+document.getElementById("weeklyTasks").innerHTML=weekly.map((t,i)=>`<div class="task"><input type="checkbox" id="wk${i}" ${state.weekChecks[i]?"checked":""}><label for="wk${i}">${t}</label><span class="xp">+25 XP</span></div>`).join("");weekly.forEach((t,i)=>document.getElementById("wk"+i).onchange=e=>{state.weekChecks[i]=e.target.checked;save()});document.getElementById("weeklyCount").textContent=state.weekChecks.filter(Boolean).length+"/5 challenges completed";
+document.getElementById("goalList").innerHTML=state.customGoals.length?state.customGoals.map((g,i)=>`<div class="task"><input type="checkbox" data-goal="${i}" ${state.goalChecks[i]?"checked":""}><label>${escapeHTML(g)}</label><button class="btn ghost" data-remove="${i}">×</button></div>`).join(""):`<div class="empty">No custom objectives yet.</div>`;
+document.querySelectorAll("[data-goal]").forEach(el=>el.onchange=e=>{state.goalChecks[e.target.dataset.goal]=e.target.checked;save()});document.querySelectorAll("[data-remove]").forEach(el=>el.onclick=e=>{let i=+e.target.dataset.remove;state.customGoals.splice(i,1);save();render()});
+document.getElementById("skinAM").innerHTML=am.map((t,i)=>checkRow("am"+i,t)).join("");document.getElementById("skinPM").innerHTML=pm.map((t,i)=>checkRow("pm"+i,t)).join("");[...am.map((_,i)=>"am"+i),...pm.map((_,i)=>"pm"+i)].forEach(id=>{document.getElementById(id).onchange=e=>{state.checks[id]=e.target.checked;save()}});
+document.getElementById("acneType").value=state.skin.acne;document.getElementById("skinComfort").value=state.skin.comfort;document.getElementById("comfortVal").textContent=state.skin.comfort+" / 10";document.getElementById("skinNotes").value=state.skin.notes;
+document.getElementById("workoutTitle").textContent="Full body "+state.workout;document.getElementById("workoutList").innerHTML=workouts[state.workout].map((t,i)=>checkRow("ex"+i,`${t[0]} <span class="muted tiny">${t[1]}</span>`)).join("");workouts[state.workout].forEach((t,i)=>{document.getElementById("ex"+i).checked=!!state.checks["ex"+state.workout+i];document.getElementById("ex"+i).onchange=e=>{state.checks["ex"+state.workout+i]=e.target.checked;save()}});
+document.getElementById("workoutHistory").innerHTML=state.workoutLogs.length?state.workoutLogs.slice(-8).reverse().map(l=>`<div class="task"><div style="flex:1"><b>${escapeHTML(l.exercise)}</b><div class="muted tiny">${escapeHTML(l.weight||"Weight not recorded")} · ${escapeHTML(l.reps)}</div></div><span class="muted tiny">${escapeHTML(l.date)}</span></div>`).join(""):"No records yet.";
+document.getElementById("hairTasks").innerHTML=groomingHair.map((t,i)=>checkRow("hair"+i,t)).join("");document.getElementById("dentalTasks").innerHTML=dental.map((t,i)=>checkRow("dental"+i,t)).join("");[...groomingHair.map((_,i)=>"hair"+i),...dental.map((_,i)=>"dental"+i)].forEach(id=>{document.getElementById(id).checked=!!state.checks[id];document.getElementById(id).onchange=e=>{state.checks[id]=e.target.checked;save()}});
+document.getElementById("lessons").innerHTML=lessons.map(l=>`<details class="lesson"><summary>${l[0]} <span class="pill" style="float:right">${l[1]}</span></summary><p>${l[2]}</p></details>`).join("");
+document.getElementById("inventoryList").innerHTML=state.inventory.map((t,i)=>`<div class="task"><span style="flex:1">${escapeHTML(t)}</span><button class="btn ghost" data-item="${i}">Remove</button></div>`).join("");document.querySelectorAll("[data-item]").forEach(el=>el.onclick=e=>{state.inventory.splice(+e.target.dataset.item,1);save();render()});
+document.getElementById("spent").value=state.spent;updateBudget();document.getElementById("waterCount").textContent=state.water;document.getElementById("sleep").value=state.sleep;document.getElementById("reflection").value=state.reflection;document.getElementById("historyList").innerHTML=state.history.length?state.history.slice(-12).reverse().map(h=>`<div class="task"><span style="flex:1">${escapeHTML(h.date)}</span><b>${h.done}/10 missions · ${h.xp} XP</b></div>`).join(""):"Your completed days will appear here.";renderStats();document.getElementById("focusTitle").textContent=state.focus;document.querySelectorAll("[data-focus]").forEach(b=>b.classList.toggle("active",b.dataset.focus===state.focus));document.querySelectorAll("[data-workout]").forEach(b=>b.classList.toggle("active",b.dataset.workout===state.workout))}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateBudget(){let r=25-Number(state.spent||0);document.getElementById("remaining").textContent="$"+r.toFixed(2);document.getElementById("remaining").style.color=r<0?"var(--red)":"var(--green)"}
+function showPage(p){document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id==="page-"+p));const group=["more","groom","academy","inventory","analytics"];document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p||(group.includes(p)&&b.dataset.page==="more")));window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("[data-open-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.openPage));
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll("[data-focus]").forEach(b=>b.onclick=()=>{state.focus=b.dataset.focus;save();render()});
+document.querySelectorAll("[data-workout]").forEach(b=>b.onclick=()=>{state.workout=b.dataset.workout;save();render()});
+document.getElementById("waterPlus").onclick=()=>{state.water++;save();render()};document.getElementById("waterMinus").onclick=()=>{state.water=Math.max(0,state.water-1);save();render()};
+document.getElementById("resetDay").onclick=()=>{if(confirm("Reset today's checklist? Your history and workout records stay saved.")){state.checks={};save();render();toast("Today's checklist reset")}};
+document.getElementById("newDay").onclick=()=>{if(confirm("Start a fresh day? Today's completion will be added to your history.")){let count=daily.filter(t=>state.checks[t[0]]).length;if(count>0)state.history.push({date:new Date().toLocaleDateString(),done:count,xp:daily.filter(t=>state.checks[t[0]]).reduce((a,t)=>a+t[3],0)});state.checks={};state.water=0;save();render();toast("Fresh day started")}};
+document.getElementById("addGoal").onclick=()=>{let v=document.getElementById("goalInput").value.trim();if(v){state.customGoals.push(v);document.getElementById("goalInput").value="";save();render()}};
+document.getElementById("saveSkin").onclick=()=>{state.skin={acne:document.getElementById("acneType").value,comfort:+document.getElementById("skinComfort").value,notes:document.getElementById("skinNotes").value};save();toast()};
+document.getElementById("skinComfort").oninput=e=>document.getElementById("comfortVal").textContent=e.target.value+" / 10";
+document.getElementById("saveWorkout").onclick=()=>{let reps=document.getElementById("reps").value.trim();if(!reps){toast("Enter sets and reps first");return}state.workoutLogs.push({exercise:document.getElementById("exercise").value,weight:document.getElementById("weight").value.trim(),reps,date:new Date().toLocaleDateString()});document.getElementById("weight").value="";document.getElementById("reps").value="";save();render();toast("Workout saved · +10 XP")};
+document.getElementById("addInventory").onclick=()=>{let v=document.getElementById("inventoryInput").value.trim();if(v){state.inventory.push(v);document.getElementById("inventoryInput").value="";save();render()}};
+document.getElementById("spent").oninput=e=>{state.spent=Math.max(0,Number(e.target.value)||0);save();updateBudget()};
+document.getElementById("sleep").onchange=e=>{state.sleep=e.target.value;save()};document.getElementById("saveReflection").onclick=()=>{state.reflection=document.getElementById("reflection").value;save();toast()};
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ascension-100x-backup.json";a.click();URL.revokeObjectURL(a.href)}
+document.getElementById("exportBtn").onclick=exportData;document.getElementById("backupBtn").onclick=exportData;
+document.getElementById("clearBtn").onclick=()=>{if(confirm("Permanently delete all ASCENSION data from this browser? Export a backup first if you want to keep it.")){localStorage.removeItem(KEY);state=structuredClone(defaultState);render();toast("App data deleted")}};
+if(state.checkDate!==new Date().toLocaleDateString("en-CA")){state.checkDate=new Date().toLocaleDateString("en-CA");state.checks={};state.water=0;save()}
+render();
+let deferredPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;document.getElementById("installBtn").hidden=false});document.getElementById("installBtn").onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}else toast("On iPhone: Safari Share → Add to Home Screen")};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
